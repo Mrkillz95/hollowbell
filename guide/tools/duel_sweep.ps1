@@ -1,4 +1,4 @@
-# Runs the giant duel harness over all 28 pairs, a few pairs per server (one server runs out of memory after about
+# Runs the giant duel harness over all 36 pairs (-Pairs T: only the Tickmoor's 8), a few pairs per server (one server runs out of memory after about
 # 20 full-size duels), through the shared Gradle slots. Every run appends to build/duels/<Out>.csv.
 # -Parallel N: N shards at once, each in its own copy of this project (build/shards/<Out>-<i>, so their Gradle builds, run
 # folders and worlds never meet) and its own slot; their CSVs are merged into build/duels/<Out>*.csv at the end.
@@ -16,8 +16,9 @@ $main = Split-Path -Parent $PSScriptRoot
 if (-not $Guide) { $Guide = $main }
 $withslot = 'C:\Users\jeria\giants\slots\withslot.ps1'
 $csv = Join-Path $Guide "build\duels\$Out.csv"
-$codes = 'P', 'F', 'C', 'H', 'W', 'WB', 'S', 'G'
-$all = if ($Pairs) { $Pairs -split ',' } else {
+$codes = 'P', 'F', 'C', 'H', 'W', 'WB', 'S', 'G', 'T'
+# (one code alone: that giant against each of the others)
+$all = if ($Pairs -and $codes -contains $Pairs) { @($codes | Where-Object { $_ -ne $Pairs } | ForEach-Object { "$_-$Pairs" }) } elseif ($Pairs) { $Pairs -split ',' } else {
     for ($i = 0; $i -lt $codes.Count; $i++) { for ($j = $i + 1; $j -lt $codes.Count; $j++) { "$($codes[$i])-$($codes[$j])" } }
 }
 
