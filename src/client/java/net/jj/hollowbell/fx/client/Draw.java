@@ -9,6 +9,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.SequencedMap;
 import java.util.function.Function;
+import net.jj.hollowbell.client.render.ShaderPacks;
 import net.jj.hollowbell.fx.BigFx;
 import net.minecraft.Util;
 import net.minecraft.client.Camera;
@@ -64,8 +65,10 @@ final class Draw {
         if (buffers == null) {
             // each look its own buffer; what's laid over goes first, then the light added on top
             SequencedMap<RenderType, ByteBufferBuilder> fixed = new LinkedHashMap<>();
-            for (ResourceLocation t : new ResourceLocation[] {GLINTS, BAND, WISP, POOL})
+            for (ResourceLocation t : new ResourceLocation[] {GLINTS, BAND, WISP, POOL}) {
                 fixed.put(Look.LAY.apply(t), new ByteBufferBuilder(1 << 16));
+                fixed.put(Look.LAY_PACK.apply(t), new ByteBufferBuilder(1 << 12));
+            }
             for (ResourceLocation t : new ResourceLocation[] {GLINTS, BAND, WISP, POOL})
                 fixed.put(Look.GLOW.apply(t), new ByteBufferBuilder(1 << 16));
             fixed.put(Look.OVER.apply(GLINTS), new ByteBufferBuilder(1 << 12));
@@ -97,7 +100,7 @@ final class Draw {
 
     /** laid over what's behind, see-through where the texture is (goo, dust, scorch) */
     static VertexConsumer lay(ResourceLocation t) {
-        return buffers.getBuffer(Look.LAY.apply(t));
+        return buffers.getBuffer((ShaderPacks.on() ? Look.LAY_PACK : Look.LAY).apply(t));
     }
 
     /** one corner at a spot in the world */
@@ -263,6 +266,21 @@ final class Draw {
                 "hollowbell_move_lay",
                 List.of(
                         RENDERTYPE_EYES_SHADER,
+                        new TextureStateShard(t, true, false),
+                        TRANSLUCENT_TRANSPARENCY,
+                        LEQUAL_DEPTH_TEST,
+                        NO_CULL,
+                        COLOR_WRITE)));
+
+        /**
+         * the same under a shader pack: its program for the eyes' look only adds light, so what is laid over (the
+         * dust dragged in by the whirlpool and the undertow, goo, the air of the dive, scorch) went unseen; its
+         * see-through glowing entity look lays it over
+         */
+        static final Function<ResourceLocation, RenderType> LAY_PACK = Util.memoize(t -> new Look(
+                "hollowbell_move_lay_pack",
+                List.of(
+                        RENDERTYPE_ENTITY_TRANSLUCENT_EMISSIVE_SHADER,
                         new TextureStateShard(t, true, false),
                         TRANSLUCENT_TRANSPARENCY,
                         LEQUAL_DEPTH_TEST,
