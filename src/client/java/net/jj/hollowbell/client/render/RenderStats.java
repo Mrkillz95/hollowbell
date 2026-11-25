@@ -18,11 +18,28 @@ public final class RenderStats {
 
     public static int uploadFrames;
 
-    private static final com.sun.management.ThreadMXBean MX =
-            ManagementFactory.getThreadMXBean() instanceof com.sun.management.ThreadMXBean t ? t : null;
+    /** set once reading memory made has failed (a trimmed Java without jdk.management): counted as none from then */
+    private static boolean noAllocCount;
 
+    /**
+     * memory this thread has made so far (0 where this Java can't tell). The com.sun class it needs is loaded the
+     * first time this is asked, not with this class (which drawing him uses), and a Java without it never crashes
+     */
     public static long allocated() {
-        return MX == null ? 0 : MX.getCurrentThreadAllocatedBytes();
+        if (noAllocCount) return 0;
+        try {
+            com.sun.management.ThreadMXBean mx = Alloc.MX;
+            if (mx != null) return mx.getCurrentThreadAllocatedBytes();
+        } catch (LinkageError | RuntimeException ex) {
+            // (falls through)
+        }
+        noAllocCount = true;
+        return 0;
+    }
+
+    private static final class Alloc {
+        static final com.sun.management.ThreadMXBean MX =
+                ManagementFactory.getThreadMXBean() instanceof com.sun.management.ThreadMXBean t ? t : null;
     }
 
     public static void reset() {
