@@ -69,7 +69,7 @@ dependencies {
     if (project.hasProperty('giants') || project.hasProperty('duels')) fileTree(dir: 'run-mods', include: '*.jar').each { modLocalRuntime files(it) }
 }
 // -Pduels: the giant-vs-giant duel harness (src/duels, handoff DUELS.md), its own source set and run, so it is
-// never part of the normal game tests or the jar. Runs with the eight giants from run-mods/:
+// never part of the normal game tests or the jar. Runs with the giants from run-mods/:
 //   gradlew runDuels -Pduels -Pduel_runs=2 -Pduel_seconds=240   (every -Pduel_x=v is passed on as -Djj.duel.x=v)
 // One server holds about 20 full-size duels before its memory runs out: run big sweeps a few pairs at a time
 // (tools/duel_sweep.ps1, which can also run shards side by side), each run adds its rows to the same CSV.
