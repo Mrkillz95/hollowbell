@@ -6,7 +6,8 @@
 import zipfile, json, glob, os, re, sys
 REPOS = {'pitchgut': 'pitchgut-', 'furrowmaw': 'furrowmaw-', 'cerberus': 'fire-ice-cerberus-',
          'hollowbell': 'hollowbell-', 'lanternwillow': 'lanternwillow-', 'wreckback': 'wreckback-', 'swarmforge': 'swarmforge-',
-         'gloamwick': 'gloamwick-', 'hearthstride': 'hearthstride-', 'tickmoor': 'tickmoor-'}
+         'gloamwick': 'gloamwick-', 'hearthstride': 'hearthstride-', 'tickmoor': 'tickmoor-',
+         'grinmask': 'grinmask-'}
 # (a giant whose repo folder isn't his name)
 FOLDER = {'tickmoor': 'tickmoor-mod'}
 def ver(p):

@@ -42,7 +42,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Giant-vs-giant duels for balance runs (handoff\DUELS.md). For each pair of the nine fighting giants, N runs, the start side
+ * Giant-vs-giant duels for balance runs (handoff\DUELS.md). For each pair of the ten fighting giants, N runs, the start side
  * swapped every run: both spawn at full size 150 blocks apart (inside the 160-block meet range, where giants notice
  * each other in the world; further apart some let go of the target at once) on one wide arena of deep flat ground (a lake to one side for Wreckback),
  * a meeting fight is started through each mod's own GiantsBridge "meet" (as /giants meet does), and every tick the
@@ -82,7 +82,10 @@ public class GiantDuelTests implements FabricGameTest {
         new Kind("G", "gloamwick", "gloamwick:gloamwick", "net.jj.gloamwick.GiantsBridge",
                 "net.jj.gloamwick.GloamConfig", "setSize", "size", "net.jj.gloamwick.entity.Moves"),
         new Kind("T", "tickmoor", "tickmoor:tickmoor", "net.jj.tickmoor.GiantsBridge",
-                "net.jj.tickmoor.TickConfig", "setSize", "size", "net.jj.tickmoor.moves.Moves")
+                "net.jj.tickmoor.TickConfig", "setSize", "size", "net.jj.tickmoor.moves.Moves"),
+        // (his move is his MoveRunner's, read in moveName)
+        new Kind("M", "grinmask", "grinmask:grinmask", "net.jj.grinmask.GiantsBridge",
+                "net.jj.grinmask.GrinConfig", "setSize", "size", null)
     };
 
     static final String YIELD = "jj_giant_yield";
@@ -637,6 +640,14 @@ public class GiantDuelTests implements FabricGameTest {
         }
     }
 
+    static Object field(Object o, String name) {
+        try {
+            return o.getClass().getField(name).get(o);
+        } catch (ReflectiveOperationException e) {
+            return null;
+        }
+    }
+
     static String num(Entity e, String getter) {
         Object v = call(e, getter);
         return v instanceof Number n ? String.format(Locale.ROOT, "%.2f", n.floatValue()) : "?";
@@ -658,8 +669,17 @@ public class GiantDuelTests implements FabricGameTest {
 
     static final Map<String, String[]> NAMES = new ConcurrentHashMap<>();
 
-    /** the move it is in now ("none" when none): an int moveNow() named by its mod's Moves.NAMES, or an enum move() */
+    /**
+     * the move it is in now ("none" when none): an int moveNow() named by its mod's Moves.NAMES, an enum move(), or
+     * (Grinmask) the id of his move runner's move
+     */
     static String moveName(Side s) {
+        if (s.k.code.equals("M")) {
+            Object runner = field(s.e, "moves");
+            Object m = runner == null ? null : call(runner, "move");
+            Object id = m == null ? null : call(m, "id");
+            return id == null ? "none" : id.toString();
+        }
         if (s.k.moveNames == null) {
             Object m = call(s.e, "move");
             return m == null ? "none" : m.toString().toLowerCase(Locale.ROOT);

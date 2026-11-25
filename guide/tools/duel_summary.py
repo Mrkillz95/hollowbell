@@ -9,9 +9,10 @@ landed and the ones used a lot that never landed.
 import csv, sys, os
 from collections import defaultdict
 
-ORDER = ['P', 'F', 'C', 'H', 'W', 'WB', 'S', 'G', 'T']
+ORDER = ['P', 'F', 'C', 'H', 'W', 'WB', 'S', 'G', 'T', 'M']
 NAME = {'P': 'Pitchgut', 'F': 'Furrowmaw', 'C': 'Emberfrost Hound', 'H': 'Hollowbell', 'W': 'Willow', 'WB': 'Wreckback',
-        'S': 'Swarmforge', 'G': 'Gloamwick', 'T': 'Tickmoor'}
+        'S': 'Swarmforge', 'G': 'Gloamwick', 'T': 'Tickmoor',
+        'M': 'Grinmask'}
 
 
 def load(path):
