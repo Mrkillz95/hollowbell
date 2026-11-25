@@ -54,6 +54,11 @@ public final class LandMusic {
         return n > 1f - 1e-4f ? 1f : n < 1e-4f ? 0f : n;
     }
 
+    /** where a new song of his starts: full if you're there for it, silent (and so gone at once) if not */
+    public static float startAt(boolean want) {
+        return want ? 1f : 0f;
+    }
+
     /**
      * has a looping sound of ours gone for good: stopped by us, or no longer playing in the game's sound engine (it
      * stops every sound on changing worlds, on a resource reload, and when it couldn't start one at all, without

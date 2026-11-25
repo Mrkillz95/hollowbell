@@ -82,6 +82,10 @@ public class LeakTests implements FabricGameTest {
         }
         h.assertTrue(n == 10, "it took " + n + " ticks to come back up from half");
         h.assertTrue(LandMusic.fade(1f, true) == 1f && LandMusic.fade(0f, false) == 0f, "the fade left 0..1");
+        // started for someone who isn't there for it (dead on the death screen): silent, gone on its first tick
+        h.assertTrue(LandMusic.startAt(true) == 1f, "a song started for you in his land doesn't start full");
+        h.assertTrue(LandMusic.startAt(false) == 0f, "a song started for nobody there isn't silent");
+        h.assertTrue(LandMusic.fade(LandMusic.startAt(false), false) == 0f, "a silent start doesn't end at once");
         // a sound the game stopped itself (new world, resource reload) is gone though its own flag says it isn't
         h.assertTrue(LandMusic.gone(false, false), "a sound the engine stopped counts as playing");
         h.assertTrue(LandMusic.gone(true, true), "a sound that stopped itself counts as playing");
