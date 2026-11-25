@@ -42,6 +42,18 @@
       "required": false
     },
     {
+      "id": "grinmask:grinmask",
+      "required": false
+    },
+    {
+      "id": "grinmask:seat",
+      "required": false
+    },
+    {
+      "id": "grinmask:sit_seat",
+      "required": false
+    },
+    {
       "id": "minecraft:ender_dragon",
       "required": false
     },
