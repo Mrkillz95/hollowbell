@@ -61,7 +61,8 @@ $rel = $all | ForEach-Object { $_ } | Where-Object { $_.tag_name -like 'all-in-o
     Sort-Object { [version]($_.tag_name -replace '^all-in-one-', '') } | Select-Object -Last 1
 $asset = $rel.assets | Where-Object { $_.name -like 'giants-all-*.jar' } | Select-Object -First 1
 $old = @('giants-all-*.jar', 'pitchgut-*.jar', 'furrowmaw-*.jar', 'fire-ice-cerberus-*.jar', 'hollowbell-*.jar', 'lanternwillow-*.jar',
-    'wreckback-*.jar', 'swarmforge-*.jar', 'gloamwick-*.jar', 'hearthstride-*.jar', 'tickmoor-*.jar')
+    'wreckback-*.jar', 'swarmforge-*.jar', 'gloamwick-*.jar', 'hearthstride-*.jar', 'tickmoor-*.jar',
+    'grinmask-*.jar')
 foreach ($f in $old) { Get-ChildItem $mods -Filter $f -ErrorAction SilentlyContinue | Remove-Item -Force }
 Write-Host "   downloading $($asset.name) ($([math]::Round($asset.size / 1MB)) MB)..."
 Invoke-WebRequest -UseBasicParsing -Headers $ua $asset.browser_download_url -OutFile (Join-Path $mods $asset.name)
