@@ -18,11 +18,11 @@ import net.minecraft.world.entity.projectile.Projectile;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * The giants: the ten of them (Pitchgut, the Furrowmaw, the Cerberus, the Hollowbell, the Lantern Willow, Wreckback,
- * the Swarmforge, the Gloamwick, the Hearthstride and Tickmoor). They all follow the same rules with each other: a blow from
- * one giant lands on another by the other's own armour against giants, and none of them ever picks another up,
- * swallows it or drags it about. Each one tags itself {@link #TAG}; the ids below catch the others even from older
- * versions that don't.
+ * The giants: the eleven of them (Pitchgut, the Furrowmaw, the Cerberus, the Hollowbell, the Lantern Willow,
+ * Wreckback, the Swarmforge, the Gloamwick, the Hearthstride, Tickmoor and Grinmask). They all follow the same rules
+ * with each other: a blow from one giant lands on another by the other's own armour against giants, and none of
+ * them ever picks another up, swallows it or drags it about. Each one tags itself {@link #TAG}; the ids below catch
+ * the others even from older versions that don't.
  */
 public final class Giants {
     private Giants() {}
@@ -41,7 +41,8 @@ public final class Giants {
             "wreckback:wreckback", "swarmforge:swarmforge",
             "gloamwick:gloamwick",
             "hearthstride:hearthstride",
-            "tickmoor:tickmoor");
+            "tickmoor:tickmoor",
+            "grinmask:grinmask");
     private static final Set<String> MODS = Set.of(
             "mountain_breathes",
             "furrowmaw",
@@ -52,7 +53,8 @@ public final class Giants {
             "swarmforge",
             "gloamwick",
             "hearthstride",
-            "tickmoor");
+            "tickmoor",
+            "grinmask");
 
     /** one of the giants, or a part of one */
     public static boolean isGiant(@Nullable Entity e) {
@@ -75,7 +77,7 @@ public final class Giants {
     }
 
     /**
-     * The tag each giant's helpers carry, followed by their giant's id (jj_giant_of:&lt;uuid&gt;): the same in all ten
+     * The tag each giant's helpers carry, followed by their giant's id (jj_giant_of:&lt;uuid&gt;): the same in all eleven
      * mods, so a giant hurt by another's helper holds it against that giant.
      */
     public static final String OF = "jj_giant_of:";

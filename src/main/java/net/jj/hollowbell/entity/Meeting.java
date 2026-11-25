@@ -33,8 +33,8 @@ public final class Meeting {
 
     public static final String ME = "hollowbell";
 
-    /** the ten, in the table's order: Pitchgut, Furrowmaw, Cerberus, Hollowbell, Willow, Wreckback, Swarmforge,
-     *  Gloamwick, Hearthstride, Tickmoor */
+    /** the eleven, in the table's order: Pitchgut, Furrowmaw, Cerberus, Hollowbell, Willow, Wreckback, Swarmforge,
+     *  Gloamwick, Hearthstride, Tickmoor, Grinmask */
     static final String[] KINDS = {
         "mountain_breathes",
         "furrowmaw",
@@ -45,21 +45,23 @@ public final class Meeting {
         "swarmforge",
         "gloamwick",
         "hearthstride",
-        "tickmoor"
+        "tickmoor",
+        "grinmask"
     };
     /** f fight, a avoid (the same table in every giant mod) */
     private static final String[] TABLE = {
-        // P F C H W WB S G HS T
-        "-ffaaffffa", // Pitchgut
-        "f-fafffaaf", // Furrowmaw
-        "ff-fffffff", // Cerberus
-        "aaf-aaaaaa", // Hollowbell
-        "affa-affaa", // Willow
-        "fffaa-aaaf", // Wreckback
-        "fffafa-faf", // Swarmforge
-        "fafafaf-af", // Gloamwick
-        "aaaaaaaa-a", // Hearthstride, who never fights
-        "affaafffa-" // Tickmoor
+        // P F C H W WB S G HS T GM
+        "-ffaaffffaa", // Pitchgut
+        "f-fafffaafa", // Furrowmaw
+        "ff-ffffffff", // Cerberus
+        "aaf-aaaaaaa", // Hollowbell
+        "affa-affaaa", // Willow
+        "fffaa-aaaff", // Wreckback
+        "fffafa-faff", // Swarmforge
+        "fafafaf-aff", // Gloamwick
+        "aaaaaaaa-aa", // Hearthstride, who never fights
+        "affaafffa-f", // Tickmoor
+        "aaffafffaf-" // Grinmask
     };
 
     private static int index(@Nullable String kind) {
@@ -143,6 +145,7 @@ public final class Meeting {
             case "gloamwick" -> the + "Gloamwick";
             case "hearthstride" -> the + "Hearthstride";
             case "tickmoor" -> "Tickmoor";
+            case "grinmask" -> "Grinmask";
             default -> the + "giant";
         };
     }

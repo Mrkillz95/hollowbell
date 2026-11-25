@@ -278,21 +278,23 @@ public class GiantsTests implements FabricGameTest {
             "swarmforge",
             "gloamwick",
             "hearthstride",
-            "tickmoor"
+            "tickmoor",
+            "grinmask"
         };
         String[] want = {
-            "-ffaaffffa", "f-fafffaaf", "ff-fffffff", "aaf-aaaaaa", "affa-affaa", "fffaa-aaaf", "fffafa-faf",
-            "fafafaf-af", "aaaaaaaa-a", "affaafffa-"
+            "-ffaaffffaa", "f-fafffaafa", "ff-ffffffff", "aaf-aaaaaaa", "affa-affaaa", "fffaa-aaaff", "fffafa-faff",
+            "fafafaf-aff", "aaaaaaaa-aa", "affaafffa-f", "aaffafffaf-"
         };
-        for (int a = 0; a < 10; a++)
-            for (int b = 0; b < 10; b++) {
+        for (int a = 0; a < 11; a++)
+            for (int b = 0; b < 11; b++) {
                 var w = Meeting.way(k[a], k[b]);
                 char c = want[a].charAt(b);
                 var expect = c == 'f' ? Meeting.Way.FIGHT : c == 'a' ? Meeting.Way.AVOID : Meeting.Way.NONE;
                 h.assertTrue(w == expect, k[a] + " meeting " + k[b] + ": " + w);
-                // (the Hearthstride never fights, so his hunters are the only one-way meetings)
-                boolean hearth = a == 8 || b == 8;
-                h.assertTrue(hearth || w == Meeting.way(k[b], k[a]),
+                // (one-way meetings: the Hearthstride never fights, and Grinmask goes for the Hollowbell, who keeps
+                // out of his way)
+                boolean oneWay = a == 8 || b == 8 || (a == 3 && b == 10) || (a == 10 && b == 3);
+                h.assertTrue(oneWay || w == Meeting.way(k[b], k[a]),
                         "the table isn't the same both ways for " + k[a] + ", " + k[b]);
             }
         h.assertTrue(Meeting.way("hollowbell", "minecraft") == Meeting.Way.NONE, "an unknown kind");

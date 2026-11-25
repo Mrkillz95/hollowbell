@@ -57,7 +57,8 @@ public final class GiantsCommand {
         "net.jj.swarmforge.GiantsBridge",
         "net.jj.gloamwick.GiantsBridge",
         "net.jj.hearthstride.GiantsBridge",
-        "net.jj.tickmoor.GiantsBridge"
+        "net.jj.tickmoor.GiantsBridge",
+        "net.jj.grinmask.GiantsBridge"
     };
 
     /**
@@ -153,7 +154,7 @@ public final class GiantsCommand {
     /** the name /giants takes for each bridge, in the same order as BRIDGES */
     public static final String[] TP_NAMES = {
         "cerberus", "furrowmaw", "hollowbell", "willow", "pitchgut", "wreckback", "swarmforge", "gloamwick",
-        "hearthstride", "tickmoor"
+        "hearthstride", "tickmoor", "grinmask"
     };
 
     /** every loaded bridge's answer, in order */
@@ -430,7 +431,8 @@ public final class GiantsCommand {
         "swarmforge:swarmforge",
         "gloamwick:gloamwick",
         "hearthstride:hearthstride",
-        "tickmoor:tickmoor"
+        "tickmoor:tickmoor",
+        "grinmask:grinmask"
     };
 
     /** which bridge (index into BRIDGES) owns this entity as a giant's main body, or -1 */

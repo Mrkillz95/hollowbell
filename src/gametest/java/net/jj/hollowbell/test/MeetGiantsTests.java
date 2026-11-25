@@ -36,7 +36,7 @@ public class MeetGiantsTests implements FabricGameTest {
     private static final String[] KINDS = {
         "mountain_breathes", "furrowmaw", "fire_ice_cerberus", "hollowbell",
         "lanternwillow", "wreckback", "swarmforge", "gloamwick", "hearthstride",
-        "tickmoor"
+        "tickmoor", "grinmask"
     };
 
     private static void set(GameTestHelper h, String values) {
