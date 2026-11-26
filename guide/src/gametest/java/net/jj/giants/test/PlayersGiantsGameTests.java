@@ -20,6 +20,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -149,7 +150,7 @@ public class PlayersGiantsGameTests implements FabricGameTest {
         MinecraftServer s = h.getLevel().getServer();
         List<String> keys = new java.util.ArrayList<>();
         for (String k : List.of("pitchgut", "furrowmaw", "cerberus", "hollowbell", "lanternwillow", "wreckback",
-                "swarmforge", "gloamwick", "tickmoor")) if (here(k)) keys.add(k);
+                "swarmforge", "gloamwick", "tickmoor", "grinmask")) if (here(k)) keys.add(k);
         if (keys.isEmpty()) {
             h.succeed();
             return;
@@ -248,7 +249,7 @@ public class PlayersGiantsGameTests implements FabricGameTest {
     @GameTest(template = EMPTY_STRUCTURE, batch = "p5g_rules", timeoutTicks = 40)
     public void everyGiantTakesTheSwitchesAndRules(GameTestHelper h) {
         String[] keys = {"pitchgut", "furrowmaw", "cerberus", "hollowbell", "lanternwillow", "wreckback",
-            "swarmforge", "gloamwick", "tickmoor"};
+            "swarmforge", "gloamwick", "tickmoor", "grinmask"};
         int n = 0;
         for (String k : keys)
             if (here(k)) {
@@ -278,16 +279,24 @@ public class PlayersGiantsGameTests implements FabricGameTest {
             res = give(s, g, a, "book");
             h.assertTrue(res != null && res.get(0).equals("no") && res.get(1).contains("may not own"),
                     key + ": the rule reached him: " + res);
-            res = give(s, g, a, "finder");
-            h.assertTrue(res != null && res.get(0).equals("ok"), key + ": his finder: " + res);
+            // (a giant with no finder, Grinmask: only his book)
+            boolean finds = Players.FINDERS.containsKey(key);
+            if (finds) {
+                res = give(s, g, a, "finder");
+                h.assertTrue(res != null && res.get(0).equals("ok"), key + ": his finder: " + res);
+            }
             Players.runningForTests(s);
-            ItemStack finder = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(Players.FINDERS.get(key))));
+            ItemStack finder = finds ? new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(
+                    Players.FINDERS.get(key)))) : ItemStack.EMPTY;
             ItemStack book = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(Players.BOOKS.get(key))));
-            h.assertTrue(!finder.isEmpty() && !book.isEmpty(), key + ": his finder and book items are there");
-            h.assertTrue(Players.craftable(finder) && Players.craftable(book), key + ": craftable as shipped");
+            h.assertTrue((!finds || !finder.isEmpty()) && !book.isEmpty(),
+                    key + ": his finder and book items are there");
+            h.assertTrue((!finds || Players.craftable(finder)) && Players.craftable(book),
+                    key + ": craftable as shipped");
             AdminServer.set(s, "Tester", "all", "findersCraftable", "off");
             AdminServer.set(s, "Tester", "all", "books", "off");
-            h.assertTrue(!Players.craftable(finder) && !Players.craftable(book), key + ": not craftable when off");
+            h.assertTrue((!finds || !Players.craftable(finder)) && !Players.craftable(book),
+                    key + ": not craftable when off");
         } finally {
             noRules(s, a);
             clean(s);
@@ -357,6 +366,12 @@ public class PlayersGiantsGameTests implements FabricGameTest {
         else h.succeed();
     }
 
+    @GameTest(template = EMPTY_STRUCTURE, batch = "p5g_pick_grinmask", timeoutTicks = 12000)
+    public void grinmaskPickedForReal(GameTestHelper h) {
+        if (here("grinmask")) pickForReal(h, "grinmask");
+        else h.succeed();
+    }
+
     /** the Hearthstride is earned by trust: never picked, no book in the kit, but his lantern is a kit finder */
     @GameTest(template = EMPTY_STRUCTURE, batch = "p5g_earned")
     public void theHearthstrideIsEarnedNotPicked(GameTestHelper h) {
@@ -415,9 +430,8 @@ public class PlayersGiantsGameTests implements FabricGameTest {
                 var book = BuiltInRegistries.ITEM.get(ResourceLocation.parse(Players.BOOKS.get("tickmoor")));
                 h.assertTrue(a.getInventory().hasAnyMatching(st -> st.is(finder)), "his finder in the kit: " + inv(a));
                 h.assertTrue(a.getInventory().hasAnyMatching(st -> st.is(book)), "his Codex in the kit: " + inv(a));
-                for (var slot : List.of(net.minecraft.world.entity.EquipmentSlot.HEAD,
-                        net.minecraft.world.entity.EquipmentSlot.CHEST, net.minecraft.world.entity.EquipmentSlot.LEGS,
-                        net.minecraft.world.entity.EquipmentSlot.FEET)) {
+                for (var slot : List.of(EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS,
+                        EquipmentSlot.FEET)) {
                     ItemStack worn = a.getItemBySlot(slot);
                     h.assertTrue(!worn.isEmpty() && BuiltInRegistries.ITEM.getKey(worn.getItem()).getNamespace()
                             .equals("tickmoor"), "his armour worn on " + slot + ": " + worn);
@@ -430,6 +444,44 @@ public class PlayersGiantsGameTests implements FabricGameTest {
                 freeBook(s, g);
                 for (String id : List.of("kitFinders", "kitFinder", "kitArmour", "kitBook"))
                     AdminServer.reset(s, "Tester", "all", id);
+                clean(s);
+            }
+            h.succeed();
+        });
+    }
+
+    /** Grinmask in the starting kit: his Codex and his Foxmask set worn; he has no finder, so it is never the kit's */
+    @GameTest(template = EMPTY_STRUCTURE, batch = "p5g_kit_grinmask", timeoutTicks = 60)
+    public void grinmasksKitIsHisBookAndArmour(GameTestHelper h) {
+        if (!here("grinmask")) {
+            h.succeed();
+            return;
+        }
+        MinecraftServer s = h.getLevel().getServer();
+        clean(s);
+        Giant g = Giants.byKey("grinmask");
+        freeBook(s, g);
+        h.assertTrue(!AdminServer.set(s, "Tester", "all", "kitFinder", "grinmask").ok(), "no finder of his to pick");
+        AdminServer.set(s, "Tester", "all", "kitArmour", "grinmask");
+        h.assertTrue(AdminServer.set(s, "Tester", "all", "kitBook", "grinmask").ok(), "his book in the kit");
+        ServerPlayer a = PlayersGameTests.join(h, "gm_kit", false);
+        h.runAfterDelay(3, () -> {
+            try {
+                var book = BuiltInRegistries.ITEM.get(ResourceLocation.parse(Players.BOOKS.get("grinmask")));
+                h.assertTrue(a.getInventory().hasAnyMatching(st -> st.is(book)), "his Codex in the kit: " + inv(a));
+                for (var slot : List.of(EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS,
+                        EquipmentSlot.FEET)) {
+                    ItemStack worn = a.getItemBySlot(slot);
+                    h.assertTrue(!worn.isEmpty() && BuiltInRegistries.ITEM.getKey(worn.getItem()).getNamespace()
+                            .equals("grinmask"), "his armour worn on " + slot + ": " + worn);
+                }
+            } finally {
+                AdminServer.call(s, g, "players", "{\"players\":1,\"rules\":{\"" + a.getStringUUID()
+                        + "\":{\"own\":false}}}");
+                s.getPlayerList().remove(a);
+                noRules(s, a);
+                freeBook(s, g);
+                for (String id : List.of("kitArmour", "kitBook")) AdminServer.reset(s, "Tester", "all", id);
                 clean(s);
             }
             h.succeed();

@@ -142,4 +142,9 @@ public class EditorGiantsGameTests implements FabricGameTest {
     public void tickmoorLooks(GameTestHelper h) {
         each(h, "tickmoor", 68);
     }
+
+    @GameTest(template = EMPTY_STRUCTURE, timeoutTicks = 600, batch = "p12g_grinmask")
+    public void grinmaskLooks(GameTestHelper h) {
+        each(h, "grinmask", 69);
+    }
 }

@@ -237,6 +237,11 @@ public class SystemsGiantsGameTests implements FabricGameTest {
         everything(h, "tickmoor", 8);
     }
 
+    @GameTest(template = EMPTY_STRUCTURE, timeoutTicks = 300, batch = "p8_real_grinmask")
+    public void grinmask(GameTestHelper h) {
+        everything(h, "grinmask", 9);
+    }
+
     // his remains, from his own model (the bones pass)
 
     private void remains(GameTestHelper h, String key, int slot) {

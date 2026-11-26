@@ -51,7 +51,8 @@ public class GuideGameTests implements FabricGameTest {
             "swarmforge",
             "gloamwick",
             "hearthstride",
-            "tickmoor");
+            "tickmoor",
+            "grinmask");
 
     @SuppressWarnings("deprecation")
     private static ServerPlayer player(GameTestHelper h, UUID id) {
@@ -390,7 +391,13 @@ public class GuideGameTests implements FabricGameTest {
             {"cerberus", "tickmoor"},
             {"wreckback", "tickmoor"},
             {"swarmforge", "tickmoor"},
-            {"gloamwick", "tickmoor"}
+            {"gloamwick", "tickmoor"},
+            {"cerberus", "grinmask"},
+            {"hollowbell", "grinmask"},
+            {"wreckback", "grinmask"},
+            {"swarmforge", "grinmask"},
+            {"gloamwick", "grinmask"},
+            {"tickmoor", "grinmask"}
         };
         int n = 0;
         for (Giant a : Giants.ALL)

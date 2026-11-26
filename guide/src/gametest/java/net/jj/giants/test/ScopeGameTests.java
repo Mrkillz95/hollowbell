@@ -296,4 +296,14 @@ public class ScopeGameTests implements FabricGameTest {
         realGiant(h, "tickmoor", "Tickmoor", "tickmoor.json", "tickmoor");
         h.succeed();
     }
+
+    @GameTest(template = EMPTY_STRUCTURE, timeoutTicks = 40)
+    public void grinmaskScopesForRealWhenHeIsHere(GameTestHelper h) {
+        if (!Giants.loaded(Giants.byKey("grinmask"))) {
+            h.succeed();
+            return;
+        }
+        realGiant(h, "grinmask", "Grinmask", "grinmask.json", "grinmask");
+        h.succeed();
+    }
 }

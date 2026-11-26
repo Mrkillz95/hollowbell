@@ -261,4 +261,9 @@ public class SystemsBGiantsGameTests implements FabricGameTest {
     public void tickmoor(GameTestHelper h) {
         everything(h, "tickmoor", 8);
     }
+
+    @GameTest(template = EMPTY_STRUCTURE, timeoutTicks = 900, batch = "p9_real_grinmask")
+    public void grinmask(GameTestHelper h) {
+        everything(h, "grinmask", 9);
+    }
 }

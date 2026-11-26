@@ -43,7 +43,7 @@ public class ControlsGameTests implements FabricGameTest {
         return new ControlKey(name, cat, key, def);
     }
 
-    /** the keys the ten giants and the guide register today (their src/client), plus some of Minecraft's */
+    /** the keys the eleven giants and the guide register today (their src/client), plus some of Minecraft's */
     private static List<ControlKey> today() {
         List<ControlKey> l = new ArrayList<>();
         l.add(k("key.jump", "key.categories.movement", "key.keyboard.space"));
@@ -71,6 +71,8 @@ public class ControlsGameTests implements FabricGameTest {
         l.add(k("key.tickmoor.sit_on_giant", "key.categories.tickmoor", ControlKey.NONE));
         l.add(k("key.tickmoor.attack_look", "key.categories.tickmoor", "key.keyboard.v"));
         l.add(k("key.tickmoor.armour_power", "key.categories.tickmoor", "key.keyboard.r"));
+        l.add(k("key.grinmask.sit_on_giant", "key.categories.grinmask", ControlKey.NONE));
+        l.add(k("key.grinmask.armour_power", "key.categories.grinmask", "key.keyboard.r"));
         l.add(k("key.othermod.thing", "key.categories.othermod", "key.keyboard.k"));
         return l;
     }
@@ -129,7 +131,8 @@ public class ControlsGameTests implements FabricGameTest {
             ControlsCatalog.Clash c = ControlsCatalog.clash(x, all, who);
             h.assertFalse(c.any(), x.name() + " doesn't clash as it comes: " + c.clashes());
         }
-        h.assertTrue(ControlsCatalog.clash(hb, all, who).shared().size() == 8, "Hollowbell's R is shared with the other 8");
+        h.assertTrue(ControlsCatalog.clash(hb, all, who).shared().size() == 9,
+                "Hollowbell's R is shared with the other 9");
         h.assertTrue(ControlsCatalog.role("key.swarmforge.go_after_look").equals("attack_look"), "Swarmforge's look key's job");
         ControlKey sv = all.stream().filter(x -> x.name().equals("key.swarmforge.go_after_look")).findFirst().orElseThrow();
         h.assertTrue(ControlsCatalog.clash(sv, all, who).shared().size() == 7, "his V is shared with the seven other look keys");

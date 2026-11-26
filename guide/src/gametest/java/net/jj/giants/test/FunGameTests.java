@@ -641,10 +641,11 @@ public class FunGameTests implements FabricGameTest {
             "wreckback", List.of(Blocks.WATER, Blocks.DARK_OAK_PLANKS, Blocks.SAND),
             "swarmforge", List.of(Blocks.IRON_BLOCK, Blocks.CAMPFIRE, Blocks.BRICKS),
             "gloamwick", List.of(Blocks.SOUL_LANTERN, Blocks.CHISELED_DEEPSLATE, Blocks.DARK_OAK_LOG),
-            "tickmoor", List.of(Blocks.WAXED_COPPER_BLOCK, Blocks.QUARTZ_PILLAR, Blocks.POLISHED_DEEPSLATE));
+            "tickmoor", List.of(Blocks.WAXED_COPPER_BLOCK, Blocks.QUARTZ_PILLAR, Blocks.POLISHED_DEEPSLATE),
+            "grinmask", List.of(Blocks.CALCITE, Blocks.RED_CONCRETE, Blocks.CHERRY_LOG));
 
     static final List<String> KINDS = List.of("pitchgut", "furrowmaw", "cerberus", "hollowbell", "lanternwillow",
-            "wreckback", "swarmforge", "gloamwick", "tickmoor");
+            "wreckback", "swarmforge", "gloamwick", "tickmoor", "grinmask");
 
     @SuppressWarnings("unchecked")
     @GameTest(template = EMPTY_STRUCTURE, timeoutTicks = 1200, batch = "p7_denplans")

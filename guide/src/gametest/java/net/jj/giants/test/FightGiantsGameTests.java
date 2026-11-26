@@ -115,6 +115,11 @@ public class FightGiantsGameTests implements FabricGameTest {
         each(h, "tickmoor", 50);
     }
 
+    @GameTest(template = EMPTY_STRUCTURE, timeoutTicks = 200, batch = "f10bg_grinmask")
+    public void grinmask(GameTestHelper h) {
+        each(h, "grinmask", 51);
+    }
+
     /** a quick staged fight between two real kinds: the chosen winner wins with real blows, the loser bows out */
     @GameTest(template = EMPTY_STRUCTURE, timeoutTicks = 9000, batch = "f10bg_staged")
     public void aStagedFightBetweenTwoKindsIsWonByTheChosenWinner(GameTestHelper h) {
