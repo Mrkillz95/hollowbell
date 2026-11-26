@@ -33,11 +33,13 @@ public final class FunGiants {
     public static final String HEAD = "fun", ACT = "funact";
 
     /** each giant's height and length at full size, in blocks (the Guide's size lines, as the book's pictures) */
-    static final Map<String, int[]> SIZE = Map.of(
-            "pitchgut", new int[] {185, 265}, "furrowmaw", new int[] {45, 600}, "cerberus", new int[] {200, 280},
-            "hollowbell", new int[] {200, 200}, "lanternwillow", new int[] {200, 200},
-            "wreckback", new int[] {208, 323}, "swarmforge", new int[] {152, 225}, "gloamwick", new int[] {200, 277},
-            "hearthstride", new int[] {145, 85}, "tickmoor", new int[] {151, 255});
+    static final Map<String, int[]> SIZE = Map.ofEntries(
+            Map.entry("pitchgut", new int[] {185, 265}), Map.entry("furrowmaw", new int[] {45, 600}),
+            Map.entry("cerberus", new int[] {200, 280}), Map.entry("hollowbell", new int[] {200, 200}),
+            Map.entry("lanternwillow", new int[] {200, 200}), Map.entry("wreckback", new int[] {208, 323}),
+            Map.entry("swarmforge", new int[] {152, 225}), Map.entry("gloamwick", new int[] {200, 277}),
+            Map.entry("hearthstride", new int[] {145, 85}), Map.entry("tickmoor", new int[] {151, 255}),
+            Map.entry("grinmask", new int[] {212, 248}));
 
     /** his height at this size, in blocks */
     public static double height(String kind, double size) {

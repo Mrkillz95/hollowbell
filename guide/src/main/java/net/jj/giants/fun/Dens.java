@@ -7,7 +7,7 @@ import org.jetbrains.annotations.Nullable;
  * by column like the arena (Builds). Each is its own plan: Pitchgut's scorched crater (Crater), Furrowmaw's burrow pit
  * (Burrow), the Cerberus's three-part yard and throne (Kennel), the Hollowbell's roost (Roost), the Lantern Willow's
  * bog (Mire), Wreckback's cove and wrecks (Cove), the Swarmforge's scrap yard and forge (Yard), the Gloamwick's
- * dark glade (Glade) and Tickmoor's Great Dial (Dial).
+ * dark glade (Glade), Tickmoor's Great Dial (Dial) and Grinmask's Mask Shrine (Shrine).
  */
 final class Dens {
     private Dens() {}
@@ -27,6 +27,7 @@ final class Dens {
             case "swarmforge" -> new Yard(r, h);
             case "gloamwick" -> new Glade(r, h);
             case "tickmoor" -> new Dial(r, h);
+            case "grinmask" -> new Shrine(r, h);
             default -> null;
         };
         return p == null ? null : p.made();

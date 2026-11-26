@@ -26,10 +26,12 @@ public final class SoundCatalog {
     static final String CAT = "systems";
 
     /** each giant's sound files' own namespace */
-    public static final Map<String, String> NAMESPACE = Map.of("pitchgut", "mountain_breathes", "furrowmaw",
-            "furrowmaw", "cerberus", "fire_ice_cerberus", "hollowbell", "hollowbell", "lanternwillow",
-            "lanternwillow", "wreckback", "wreckback", "swarmforge", "swarmforge", "gloamwick", "gloamwick",
-            "hearthstride", "hearthstride", "tickmoor", "tickmoor");
+    public static final Map<String, String> NAMESPACE = Map.ofEntries(Map.entry("pitchgut", "mountain_breathes"),
+            Map.entry("furrowmaw", "furrowmaw"), Map.entry("cerberus", "fire_ice_cerberus"),
+            Map.entry("hollowbell", "hollowbell"), Map.entry("lanternwillow", "lanternwillow"),
+            Map.entry("wreckback", "wreckback"), Map.entry("swarmforge", "swarmforge"),
+            Map.entry("gloamwick", "gloamwick"), Map.entry("hearthstride", "hearthstride"),
+            Map.entry("tickmoor", "tickmoor"), Map.entry("grinmask", "grinmask"));
 
     /** the giants with no fight music (the Hearthstride never fights: his hearth theme is his own, left as it is) */
     public static final Set<String> NO_FIGHT_MUSIC = Set.of("hearthstride");
@@ -40,18 +42,22 @@ public final class SoundCatalog {
             "music.fight_eclipse", "hollowbell", "music.fight_sunk", "tickmoor", "music.fight_still");
 
     /** his voice: the sounds his pitch setting changes (his own body's, not his moves' blows) */
-    public static final Map<String, List<String>> VOICE = Map.of(
-            "pitchgut", List.of("breath_in", "breath_out", "roar", "scream", "hurt", "death", "rage", "weak"),
-            "furrowmaw", List.of("bellow", "roar", "shriek", "growl", "death", "death_groan", "hurt", "gag", "sniff",
-                    "inhale"),
-            "cerberus", List.of("growl", "pant", "howl", "roar", "bellow", "hurt", "death", "throat"),
-            "lanternwillow", List.of("groan", "growl", "hurt", "hurt_heavy", "death", "tired", "inhale"),
-            "wreckback", List.of("groan", "roar", "hurt", "hurt_heavy", "death", "tired"),
-            "swarmforge", List.of("hurt", "death", "tired", "horn", "alarm", "wave_alarm", "power_down", "power_up"),
-            "gloamwick", List.of("bellow", "groan", "hurt", "death", "breath", "whisper", "wail", "toll"),
-            "hollowbell", List.of("hum", "hurt", "hurt_heavy", "death", "tired", "toll", "toll_big"),
-            "hearthstride", List.of("creak", "cluck", "rattle", "breath", "hurt", "collapse", "death"),
-            "tickmoor", List.of("call", "hurt", "death", "idle", "chime", "strike", "midnight"));
+    public static final Map<String, List<String>> VOICE = Map.ofEntries(
+            Map.entry("pitchgut", List.of("breath_in", "breath_out", "roar", "scream", "hurt", "death", "rage",
+                    "weak")),
+            Map.entry("furrowmaw", List.of("bellow", "roar", "shriek", "growl", "death", "death_groan", "hurt", "gag",
+                    "sniff", "inhale")),
+            Map.entry("cerberus", List.of("growl", "pant", "howl", "roar", "bellow", "hurt", "death", "throat")),
+            Map.entry("lanternwillow", List.of("groan", "growl", "hurt", "hurt_heavy", "death", "tired", "inhale")),
+            Map.entry("wreckback", List.of("groan", "roar", "hurt", "hurt_heavy", "death", "tired")),
+            Map.entry("swarmforge", List.of("hurt", "death", "tired", "horn", "alarm", "wave_alarm", "power_down",
+                    "power_up")),
+            Map.entry("gloamwick", List.of("bellow", "groan", "hurt", "death", "breath", "whisper", "wail", "toll")),
+            Map.entry("hollowbell", List.of("hum", "hurt", "hurt_heavy", "death", "tired", "toll", "toll_big")),
+            Map.entry("hearthstride", List.of("creak", "cluck", "rattle", "breath", "hurt", "collapse", "death")),
+            Map.entry("tickmoor", List.of("call", "hurt", "death", "idle", "chime", "strike", "midnight")),
+            Map.entry("grinmask", List.of("yip", "giggle", "laugh", "chatter", "hurt", "hurt_horror", "death", "howl",
+                    "scream")));
 
     /** the music choice: his own, none, or another giant's tracks */
     public static final List<String> MUSIC;

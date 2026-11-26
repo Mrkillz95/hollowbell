@@ -71,6 +71,10 @@ adminbook tickmoor
 mouse 2 2
 wait 25
 shot ab_s2_tickmoor
+adminbook grinmask
+mouse 2 2
+wait 25
+shot ab_s2_grinmask
 adminbook home 0 heal
 mouse 2 2
 wait 25

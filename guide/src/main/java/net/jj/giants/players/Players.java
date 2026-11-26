@@ -56,35 +56,41 @@ public final class Players {
     private Players() {}
 
     /** the giants' own entity (the one that falls), by the Guide's key */
-    public static final Map<String, String> MAIN = Map.of(
-            "pitchgut", "mountain_breathes:mountain", "furrowmaw", "furrowmaw:furrowmaw",
-            "cerberus", "fire_ice_cerberus:cerberus", "hollowbell", "hollowbell:hollowbell",
-            "lanternwillow", "lanternwillow:lanternwillow", "wreckback", "wreckback:wreckback",
-            "swarmforge", "swarmforge:swarmforge", "gloamwick", "gloamwick:gloamwick",
-            "hearthstride", "hearthstride:hearthstride", "tickmoor", "tickmoor:tickmoor");
+    public static final Map<String, String> MAIN = Map.ofEntries(
+            Map.entry("pitchgut", "mountain_breathes:mountain"), Map.entry("furrowmaw", "furrowmaw:furrowmaw"),
+            Map.entry("cerberus", "fire_ice_cerberus:cerberus"), Map.entry("hollowbell", "hollowbell:hollowbell"),
+            Map.entry("lanternwillow", "lanternwillow:lanternwillow"), Map.entry("wreckback", "wreckback:wreckback"),
+            Map.entry("swarmforge", "swarmforge:swarmforge"), Map.entry("gloamwick", "gloamwick:gloamwick"),
+            Map.entry("hearthstride", "hearthstride:hearthstride"), Map.entry("tickmoor", "tickmoor:tickmoor"),
+            Map.entry("grinmask", "grinmask:grinmask"));
 
-    /** each giant's finder and book (for the crafting switches) */
+    /** each giant's finder and book (for the crafting switches); Grinmask has no finder */
     public static final Map<String, String> FINDERS = Map.of(
             "pitchgut", "mountain_breathes:mountain_compass", "furrowmaw", "furrowmaw:furrowmaw_finder",
             "cerberus", "fire_ice_cerberus:cerberus_finder", "hollowbell", "hollowbell:hollowbell_finder",
             "lanternwillow", "lanternwillow:lanternwillow_finder", "wreckback", "wreckback:wreckback_finder",
             "swarmforge", "swarmforge:swarmforge_finder", "gloamwick", "gloamwick:gloamwick_finder",
             "hearthstride", "hearthstride:hearth_lantern", "tickmoor", "tickmoor:tickmoor_finder");
-    public static final Map<String, String> BOOKS = Map.of(
-            "pitchgut", "mountain_breathes:mountain_codex", "furrowmaw", "furrowmaw:furrowmaw_codex",
-            "cerberus", "fire_ice_cerberus:cerberus_codex", "hollowbell", "hollowbell:hollowbell_codex",
-            "lanternwillow", "lanternwillow:lanternwillow_codex", "wreckback", "wreckback:wreckback_codex",
-            "swarmforge", "swarmforge:swarmforge_codex", "gloamwick", "gloamwick:gloamwick_codex",
-            "hearthstride", "hearthstride:hearth_book", "tickmoor", "tickmoor:tickmoor_codex");
+    public static final Map<String, String> BOOKS = Map.ofEntries(
+            Map.entry("pitchgut", "mountain_breathes:mountain_codex"),
+            Map.entry("furrowmaw", "furrowmaw:furrowmaw_codex"),
+            Map.entry("cerberus", "fire_ice_cerberus:cerberus_codex"),
+            Map.entry("hollowbell", "hollowbell:hollowbell_codex"),
+            Map.entry("lanternwillow", "lanternwillow:lanternwillow_codex"),
+            Map.entry("wreckback", "wreckback:wreckback_codex"), Map.entry("swarmforge", "swarmforge:swarmforge_codex"),
+            Map.entry("gloamwick", "gloamwick:gloamwick_codex"), Map.entry("hearthstride", "hearthstride:hearth_book"),
+            Map.entry("tickmoor", "tickmoor:tickmoor_codex"), Map.entry("grinmask", "grinmask:grinmask_codex"));
 
     /**
      * how hard each one is to beat as shipped (the pick screen's danger, before the world's settings). JJ (Nov 3): the
      * same for all of them, Normal, because the giants were balanced against each other (handoff DUELS.md); only the
      * world's settings (sizes, health, damage, presets) move a giant's rating.
      */
-    public static final Map<String, Integer> BASE_DANGER = Map.of(
-            "pitchgut", 3, "furrowmaw", 3, "cerberus", 3, "hollowbell", 3, "lanternwillow", 3, "wreckback", 3,
-            "swarmforge", 3, "gloamwick", 3, "hearthstride", 3, "tickmoor", 3);
+    public static final Map<String, Integer> BASE_DANGER = Map.ofEntries(
+            Map.entry("pitchgut", 3), Map.entry("furrowmaw", 3), Map.entry("cerberus", 3), Map.entry("hollowbell", 3),
+            Map.entry("lanternwillow", 3), Map.entry("wreckback", 3), Map.entry("swarmforge", 3),
+            Map.entry("gloamwick", 3), Map.entry("hearthstride", 3), Map.entry("tickmoor", 3),
+            Map.entry("grinmask", 3));
 
     /** how a page goes to a player: over the network, or (in the tests) to a catcher */
     public static BiConsumer<ServerPlayer, PlayersStatePayload> sender = (p, s) -> {
@@ -398,8 +404,10 @@ public final class Players {
                 for (Giant g : giants) give(server, p, g, "finder");
             }
             case "one" -> {
+                // (a random one is one who has a finder)
+                List<Giant> with = giants.stream().filter(x -> FINDERS.containsKey(x.key())).toList();
                 Giant g = which.equals("random") || AdminServer.giant(which) == null
-                        ? giants.isEmpty() ? null : giants.get(p.getRandom().nextInt(giants.size()))
+                        ? with.isEmpty() ? null : with.get(p.getRandom().nextInt(with.size()))
                         : AdminServer.giant(which);
                 if (g != null) give(server, p, g, "finder");
             }

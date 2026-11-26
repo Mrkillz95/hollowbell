@@ -41,6 +41,9 @@ public final class Simple {
             // (a fallen cottage: timber and plaster over a stone floor, two long legs)
             case "hearthstride" -> new Plan(0.2, 0.3, 2, 0.4, false, 1, 0.0, 0.0, 0.0, "dark_oak_planks",
                     "white_terracotta", "stripped_spruce_log", "cobblestone");
+            // (a long thin fox: a deep narrow chest, long legs and a long brush of a tail)
+            case "grinmask" -> new Plan(0.14, 0.09, 4, 0.32, false, 1, 0.18, 0.06, 0.3, "orange_terracotta",
+                    "red_terracotta", "nether_wart_block", "mud");
             default -> new Plan(0.15, 0.12, 4, 0.2, false, 1, 0.1, 0.06, 0.1, "brown_terracotta",
                     "brown_terracotta", "nether_wart_block", "mud");
         };

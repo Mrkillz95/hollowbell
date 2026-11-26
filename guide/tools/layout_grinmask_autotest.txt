@@ -1,0 +1,386 @@
+# Grinmask's Guide pages and his admin book page: overlaps are "layout:" lines; shots of each page
+#   runAutotest -Pgiants -Pscript=tools/layout_grinmask_autotest.txt (his jar in run-mods)
+wait 60
+adminintro seen
+adminmode advanced
+cmd gamemode creative @s
+wait 40
+window 1280 720
+wait 10
+guiscale 2
+wait 20
+guide grinmask 0 0
+wait 30
+layoutcheck 1280x720s2 guide-grinmask-0-0
+shot grin_guide_s2_0_0
+close
+wait 5
+guide grinmask 0 400
+wait 30
+layoutcheck 1280x720s2 guide-grinmask-0-400
+shot grin_guide_s2_0_400
+close
+wait 5
+guide grinmask 0 800
+wait 30
+layoutcheck 1280x720s2 guide-grinmask-0-800
+shot grin_guide_s2_0_800
+close
+wait 5
+guide grinmask 0 1200
+wait 30
+layoutcheck 1280x720s2 guide-grinmask-0-1200
+shot grin_guide_s2_0_1200
+close
+wait 5
+guide grinmask 0 1600
+wait 30
+layoutcheck 1280x720s2 guide-grinmask-0-1600
+shot grin_guide_s2_0_1600
+close
+wait 5
+guide grinmask 0 2000
+wait 30
+layoutcheck 1280x720s2 guide-grinmask-0-2000
+shot grin_guide_s2_0_2000
+close
+wait 5
+guide grinmask 1 0
+wait 30
+layoutcheck 1280x720s2 guide-grinmask-1-0
+shot grin_guide_s2_1_0
+close
+wait 5
+guide grinmask 1 400
+wait 30
+layoutcheck 1280x720s2 guide-grinmask-1-400
+shot grin_guide_s2_1_400
+close
+wait 5
+guide grinmask 1 800
+wait 30
+layoutcheck 1280x720s2 guide-grinmask-1-800
+shot grin_guide_s2_1_800
+close
+wait 5
+guide grinmask 1 1200
+wait 30
+layoutcheck 1280x720s2 guide-grinmask-1-1200
+shot grin_guide_s2_1_1200
+close
+wait 5
+guide grinmask 1 1600
+wait 30
+layoutcheck 1280x720s2 guide-grinmask-1-1600
+shot grin_guide_s2_1_1600
+close
+wait 5
+guide grinmask 1 2000
+wait 30
+layoutcheck 1280x720s2 guide-grinmask-1-2000
+shot grin_guide_s2_1_2000
+close
+wait 5
+guide grinmask 2 0
+wait 30
+layoutcheck 1280x720s2 guide-grinmask-2-0
+shot grin_guide_s2_2_0
+close
+wait 5
+guide grinmask 2 400
+wait 30
+layoutcheck 1280x720s2 guide-grinmask-2-400
+shot grin_guide_s2_2_400
+close
+wait 5
+guide grinmask 2 800
+wait 30
+layoutcheck 1280x720s2 guide-grinmask-2-800
+shot grin_guide_s2_2_800
+close
+wait 5
+guide grinmask 2 1200
+wait 30
+layoutcheck 1280x720s2 guide-grinmask-2-1200
+shot grin_guide_s2_2_1200
+close
+wait 5
+guide grinmask 2 1600
+wait 30
+layoutcheck 1280x720s2 guide-grinmask-2-1600
+shot grin_guide_s2_2_1600
+close
+wait 5
+guide grinmask 2 2000
+wait 30
+layoutcheck 1280x720s2 guide-grinmask-2-2000
+shot grin_guide_s2_2_2000
+close
+wait 5
+guide grinmask 3 0
+wait 30
+layoutcheck 1280x720s2 guide-grinmask-3-0
+shot grin_guide_s2_3_0
+close
+wait 5
+guide grinmask 3 400
+wait 30
+layoutcheck 1280x720s2 guide-grinmask-3-400
+shot grin_guide_s2_3_400
+close
+wait 5
+guide grinmask 3 800
+wait 30
+layoutcheck 1280x720s2 guide-grinmask-3-800
+shot grin_guide_s2_3_800
+close
+wait 5
+guide grinmask 3 1200
+wait 30
+layoutcheck 1280x720s2 guide-grinmask-3-1200
+shot grin_guide_s2_3_1200
+close
+wait 5
+guide grinmask 3 1600
+wait 30
+layoutcheck 1280x720s2 guide-grinmask-3-1600
+shot grin_guide_s2_3_1600
+close
+wait 5
+guide grinmask 3 2000
+wait 30
+layoutcheck 1280x720s2 guide-grinmask-3-2000
+shot grin_guide_s2_3_2000
+close
+wait 5
+guide grinmask 4 0
+wait 30
+layoutcheck 1280x720s2 guide-grinmask-4-0
+shot grin_guide_s2_4_0
+close
+wait 5
+guide grinmask 4 400
+wait 30
+layoutcheck 1280x720s2 guide-grinmask-4-400
+shot grin_guide_s2_4_400
+close
+wait 5
+guide grinmask 4 800
+wait 30
+layoutcheck 1280x720s2 guide-grinmask-4-800
+shot grin_guide_s2_4_800
+close
+wait 5
+guide grinmask 4 1200
+wait 30
+layoutcheck 1280x720s2 guide-grinmask-4-1200
+shot grin_guide_s2_4_1200
+close
+wait 5
+guide grinmask 4 1600
+wait 30
+layoutcheck 1280x720s2 guide-grinmask-4-1600
+shot grin_guide_s2_4_1600
+close
+wait 5
+guide grinmask 4 2000
+wait 30
+layoutcheck 1280x720s2 guide-grinmask-4-2000
+shot grin_guide_s2_4_2000
+close
+wait 5
+guide grinmask 5 0
+wait 30
+layoutcheck 1280x720s2 guide-grinmask-5-0
+shot grin_guide_s2_5_0
+close
+wait 5
+guide grinmask 5 400
+wait 30
+layoutcheck 1280x720s2 guide-grinmask-5-400
+shot grin_guide_s2_5_400
+close
+wait 5
+guide grinmask 5 800
+wait 30
+layoutcheck 1280x720s2 guide-grinmask-5-800
+shot grin_guide_s2_5_800
+close
+wait 5
+guide grinmask 5 1200
+wait 30
+layoutcheck 1280x720s2 guide-grinmask-5-1200
+shot grin_guide_s2_5_1200
+close
+wait 5
+guide grinmask 5 1600
+wait 30
+layoutcheck 1280x720s2 guide-grinmask-5-1600
+shot grin_guide_s2_5_1600
+close
+wait 5
+guide grinmask 5 2000
+wait 30
+layoutcheck 1280x720s2 guide-grinmask-5-2000
+shot grin_guide_s2_5_2000
+close
+wait 5
+adminbook grinmask
+wait 80
+layoutbook 1280x720s2grin
+shot grin_admin_s2
+close
+wait 5
+guiscale 3
+wait 20
+guide grinmask 0 0
+wait 30
+layoutcheck 1280x720s3 guide-grinmask-0-0
+shot grin_guide_s3_0_0
+close
+wait 5
+guide grinmask 0 400
+wait 30
+layoutcheck 1280x720s3 guide-grinmask-0-400
+shot grin_guide_s3_0_400
+close
+wait 5
+guide grinmask 0 800
+wait 30
+layoutcheck 1280x720s3 guide-grinmask-0-800
+shot grin_guide_s3_0_800
+close
+wait 5
+guide grinmask 0 1200
+wait 30
+layoutcheck 1280x720s3 guide-grinmask-0-1200
+shot grin_guide_s3_0_1200
+close
+wait 5
+guide grinmask 1 0
+wait 30
+layoutcheck 1280x720s3 guide-grinmask-1-0
+shot grin_guide_s3_1_0
+close
+wait 5
+guide grinmask 1 400
+wait 30
+layoutcheck 1280x720s3 guide-grinmask-1-400
+shot grin_guide_s3_1_400
+close
+wait 5
+guide grinmask 1 800
+wait 30
+layoutcheck 1280x720s3 guide-grinmask-1-800
+shot grin_guide_s3_1_800
+close
+wait 5
+guide grinmask 1 1200
+wait 30
+layoutcheck 1280x720s3 guide-grinmask-1-1200
+shot grin_guide_s3_1_1200
+close
+wait 5
+guide grinmask 2 0
+wait 30
+layoutcheck 1280x720s3 guide-grinmask-2-0
+shot grin_guide_s3_2_0
+close
+wait 5
+guide grinmask 2 400
+wait 30
+layoutcheck 1280x720s3 guide-grinmask-2-400
+shot grin_guide_s3_2_400
+close
+wait 5
+guide grinmask 2 800
+wait 30
+layoutcheck 1280x720s3 guide-grinmask-2-800
+shot grin_guide_s3_2_800
+close
+wait 5
+guide grinmask 2 1200
+wait 30
+layoutcheck 1280x720s3 guide-grinmask-2-1200
+shot grin_guide_s3_2_1200
+close
+wait 5
+guide grinmask 3 0
+wait 30
+layoutcheck 1280x720s3 guide-grinmask-3-0
+shot grin_guide_s3_3_0
+close
+wait 5
+guide grinmask 3 400
+wait 30
+layoutcheck 1280x720s3 guide-grinmask-3-400
+shot grin_guide_s3_3_400
+close
+wait 5
+guide grinmask 3 800
+wait 30
+layoutcheck 1280x720s3 guide-grinmask-3-800
+shot grin_guide_s3_3_800
+close
+wait 5
+guide grinmask 3 1200
+wait 30
+layoutcheck 1280x720s3 guide-grinmask-3-1200
+shot grin_guide_s3_3_1200
+close
+wait 5
+guide grinmask 4 0
+wait 30
+layoutcheck 1280x720s3 guide-grinmask-4-0
+shot grin_guide_s3_4_0
+close
+wait 5
+guide grinmask 4 400
+wait 30
+layoutcheck 1280x720s3 guide-grinmask-4-400
+shot grin_guide_s3_4_400
+close
+wait 5
+guide grinmask 4 800
+wait 30
+layoutcheck 1280x720s3 guide-grinmask-4-800
+shot grin_guide_s3_4_800
+close
+wait 5
+guide grinmask 4 1200
+wait 30
+layoutcheck 1280x720s3 guide-grinmask-4-1200
+shot grin_guide_s3_4_1200
+close
+wait 5
+guide grinmask 5 0
+wait 30
+layoutcheck 1280x720s3 guide-grinmask-5-0
+shot grin_guide_s3_5_0
+close
+wait 5
+guide grinmask 5 400
+wait 30
+layoutcheck 1280x720s3 guide-grinmask-5-400
+shot grin_guide_s3_5_400
+close
+wait 5
+guide grinmask 5 800
+wait 30
+layoutcheck 1280x720s3 guide-grinmask-5-800
+shot grin_guide_s3_5_800
+close
+wait 5
+guide grinmask 5 1200
+wait 30
+layoutcheck 1280x720s3 guide-grinmask-5-1200
+shot grin_guide_s3_5_1200
+close
+wait 5
+adminbook grinmask
+wait 80
+layoutbook 1280x720s3grin
+shot grin_admin_s3
+close
+wait 5
+quit

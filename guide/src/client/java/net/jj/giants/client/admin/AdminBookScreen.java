@@ -2442,7 +2442,8 @@ public class AdminBookScreen extends Screen {
 
     /**
      * his height and length at full size, in blocks, and his shape: q four legs, w a worm, d a dome, t a tree, h a
-     * house on two legs, m a mantis (a tall tower at the front, a long body low behind)
+     * house on two legs, m a mantis (a tall tower at the front, a long body low behind), f a fox (long legs, his
+     * tails fanned up behind)
      */
     static double[] body(String key) {
         return switch (key) {
@@ -2456,6 +2457,7 @@ public class AdminBookScreen extends Screen {
             case "gloamwick" -> new double[] {200, 277, 'q'};
             case "hearthstride" -> new double[] {145, 85, 'h'};
             case "tickmoor" -> new double[] {151, 255, 'm'};
+            case "grinmask" -> new double[] {212, 248, 'f'};
             default -> new double[] {200, 260, 'q'};
         };
     }
@@ -2520,6 +2522,23 @@ public class AdminBookScreen extends Screen {
                 ellipse(g, tx - tw / 3, ground - gt, Math.max(1, tw * 5 / 3), Math.max(1, gt * 22 / 100), ground, col);
                 int ax = tx + tw, aw = Math.max(1, gw * 6 / 100);
                 g.fill(ax, ground - gt * 68 / 100, ax + aw, ground - gt * 34 / 100, col);
+            }
+            case 'f' -> {
+                // long thin legs, a slim body, the neck up to his head and two ears at the front (on the right), and
+                // his tails fanned up behind him (on the left)
+                int legH = gt * 50 / 100, lw = Math.max(1, gw / 22), bodyBot = ground - legH;
+                for (double f : new double[] {0.34, 0.44, 0.66, 0.76})
+                    g.fill(gx + (int) (gw * f), bodyBot - 1, gx + (int) (gw * f) + lw, ground, col);
+                ellipse(g, gx + gw * 30 / 100, ground - gt * 72 / 100, gw * 52 / 100, gt * 26 / 100, ground, col);
+                g.fill(gx + gw * 74 / 100, ground - gt * 84 / 100, gx + gw * 84 / 100, ground - gt * 58 / 100, col);
+                int hx = gx + gw * 76 / 100, hw = Math.max(1, gw * 22 / 100), hTop = ground - gt * 92 / 100;
+                ellipse(g, hx, hTop, hw, Math.max(1, gt * 14 / 100), ground, col);
+                int ew = Math.max(1, gw / 40);
+                for (double f : new double[] {0.2, 0.45})
+                    g.fill(hx + (int) (hw * f), ground - gt, hx + (int) (hw * f) + ew, hTop + 1, col);
+                for (int i = 0; i < 3; i++)
+                    ellipse(g, gx + gw * i * 7 / 100, ground - gt * (88 - i * 14) / 100, gw * 30 / 100,
+                            Math.max(1, gt * 22 / 100), ground, col);
             }
             case 't' -> {
                 int tw = Math.max(1, gw / 7);
@@ -4380,6 +4399,7 @@ public class AdminBookScreen extends Screen {
             case "gloamwick" -> 0xFF8A66D8;
             case "hearthstride" -> 0xFFC0702A;
             case "tickmoor" -> 0xFFB0902C;
+            case "grinmask" -> 0xFFD8343C;
             default -> 0xFF806040;
         };
     }

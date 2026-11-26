@@ -18,7 +18,7 @@ import net.minecraft.resources.ResourceLocation;
 public final class Giants {
     public static final int LIGHT = 0, MEDIUM = 1, HEAVY = 2;
     public static final String[] TIER_NAMES = {"light", "medium", "heavy", "sea"};
-    /** Wreckback's fourth kind: the sea moves he only does in deep water */
+    /** a fourth kind of move: Wreckback's sea moves he only does in deep water, Grinmask's harmless pranks */
     public static final int SEA = 3;
     /** the pages every giant has, in the order of the tabs (moves is made from the list above, not from lines) */
     public static final String[] PAGES = {"about", "where", "moves", "fight", "drops", "commands"};
@@ -117,7 +117,8 @@ public final class Giants {
                             "swarmforge",
                             "gloamwick",
                             "hearthstride",
-                            "tickmoor")),
+                            "tickmoor",
+                            "grinmask")),
             new Giant(
                     "hollowbell",
                     "hollowbell",
@@ -226,7 +227,7 @@ public final class Giants {
                                 "storm_call",
                                 "riptide_charge"
                             }),
-                    Set.of("pitchgut", "furrowmaw", "cerberus", "tickmoor")),
+                    Set.of("pitchgut", "furrowmaw", "cerberus", "tickmoor", "grinmask")),
             new Giant(
                     "swarmforge",
                     "swarmforge",
@@ -258,7 +259,14 @@ public final class Giants {
                                 "mortar_crawler"
                             },
                             new String[] {"crane_slam", "furnace_blast", "ram_charge", "overclock"}),
-                    Set.of("pitchgut", "furrowmaw", "cerberus", "lanternwillow", "gloamwick", "tickmoor")),
+                    Set.of(
+                            "pitchgut",
+                            "furrowmaw",
+                            "cerberus",
+                            "lanternwillow",
+                            "gloamwick",
+                            "tickmoor",
+                            "grinmask")),
             new Giant(
                     "gloamwick",
                     "gloamwick",
@@ -301,7 +309,7 @@ public final class Giants {
                                 "soul_pyre",
                                 "eclipse"
                             }),
-                    Set.of("pitchgut", "cerberus", "lanternwillow", "swarmforge", "tickmoor")),
+                    Set.of("pitchgut", "cerberus", "lanternwillow", "swarmforge", "tickmoor", "grinmask")),
             // he never fights: his moves are grouped by how long he rests after each (up to 20 s, up to 40 s,
             // a minute or more)
             new Giant(
@@ -434,7 +442,50 @@ public final class Giants {
                                 "echo_ambush",
                                 "time_split"
                             }),
-                    Set.of("furrowmaw", "cerberus", "wreckback", "swarmforge", "gloamwick")));
+                    Set.of("furrowmaw", "cerberus", "wreckback", "swarmforge", "gloamwick", "grinmask")),
+            // his fight moves are the Horror's; his pranks (the Trickster's, harmless) are his fourth kind. His book
+            // has no text for Fake Death or the pranks: the guide's own words are shown for those
+            new Giant(
+                    "grinmask",
+                    "grinmask",
+                    "grinmask",
+                    "net.jj.grinmask.GiantsBridge",
+                    moves(
+                            "move.grinmask.",
+                            "book.grinmask.move_tip.",
+                            new String[] {"pounce", "snap", "tail_lash", "flicker_step"},
+                            new String[] {
+                                "hall_of_foxes",
+                                "phantom_pack",
+                                "vanish",
+                                "wisp_volley",
+                                "lure",
+                                "nightmare_wound",
+                                "the_stare",
+                                "turncoat",
+                                "marionette",
+                                "puppets_dance",
+                                "wrong_friend",
+                                "fox_fire",
+                                "smoke_and_mirrors",
+                                "wrong_way"
+                            },
+                            new String[] {
+                                "false_floor",
+                                "grand_illusion",
+                                "skull_scream",
+                                "thousand_tails",
+                                "fake_death=|guide.jj_giants.grinmask.move.fake_death.what",
+                                "the_other_side"
+                            },
+                            new String[] {
+                                "copycat=|guide.jj_giants.grinmask.move.copycat.what",
+                                "shadow_puppets=|guide.jj_giants.grinmask.move.shadow_puppets.what",
+                                "swapsies=|guide.jj_giants.grinmask.move.swapsies.what",
+                                "foxs_gift=|guide.jj_giants.grinmask.move.foxs_gift.what",
+                                "hide_and_seek=|guide.jj_giants.grinmask.move.hide_and_seek.what"
+                            }),
+                    Set.of("cerberus", "hollowbell", "wreckback", "swarmforge", "gloamwick", "tickmoor")));
 
     private Giants() {}
 

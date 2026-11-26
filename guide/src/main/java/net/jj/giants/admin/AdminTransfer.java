@@ -63,7 +63,7 @@ public final class AdminTransfer {
 
     /** the giants a built-in preset names (every one the Guide knows, installed or not) */
     private static final String[] EVERY_GIANT = {"pitchgut", "furrowmaw", "cerberus", "hollowbell", "lanternwillow",
-        "wreckback", "swarmforge", "gloamwick", "hearthstride", "tickmoor"};
+        "wreckback", "swarmforge", "gloamwick", "hearthstride", "tickmoor", "grinmask"};
 
     /** a preset that sets the same values for every giant ("replace": false: it changes only what it names) */
     private static String forEveryGiant(String id, String name, String about, String values) {
@@ -115,19 +115,20 @@ public final class AdminTransfer {
     }
 
     /** each giant's size for about two blocks tall (his height at size 1: ADMIN_BRIDGE.md 19.2) */
-    private static final Map<String, String> POCKET_SIZE = Map.of(
-            "pitchgut", "\"worldScale\":0.012", "furrowmaw", "\"worldScale\":0.03",
-            "cerberus", "\"worldScale\":0.011", "hollowbell", "\"worldScale\":0.011",
-            "lanternwillow", "\"worldScale\":0.011", "wreckback", "\"worldScale\":0.011",
-            "swarmforge", "\"worldScale\":0.015", "gloamwick", "\"worldScale\":0.011",
-            "hearthstride", "\"worldScale\":0.014", "tickmoor", "\"worldScale\":0.014");
+    private static final Map<String, String> POCKET_SIZE = Map.ofEntries(
+            Map.entry("pitchgut", "\"worldScale\":0.012"), Map.entry("furrowmaw", "\"worldScale\":0.03"),
+            Map.entry("cerberus", "\"worldScale\":0.011"), Map.entry("hollowbell", "\"worldScale\":0.011"),
+            Map.entry("lanternwillow", "\"worldScale\":0.011"), Map.entry("wreckback", "\"worldScale\":0.011"),
+            Map.entry("swarmforge", "\"worldScale\":0.015"), Map.entry("gloamwick", "\"worldScale\":0.011"),
+            Map.entry("hearthstride", "\"worldScale\":0.014"), Map.entry("tickmoor", "\"worldScale\":0.014"),
+            Map.entry("grinmask", "\"worldScale\":0.01"));
 
     /** Lite: ambient sounds off where the server decides them (the Hollowbell's are each player's own) */
     private static final Map<String, String> LITE_OWN = Map.of(
             "pitchgut", "\"ambientSounds\":false", "furrowmaw", "\"ambientSounds\":false",
             "cerberus", "\"ambientSounds\":false", "lanternwillow", "\"ambientSounds\":false",
             "wreckback", "\"ambientSounds\":false", "gloamwick", "\"ambientSounds\":false",
-            "tickmoor", "\"ambientSounds\":false",
+            "tickmoor", "\"ambientSounds\":false", "grinmask", "\"ambientSounds\":false",
             "swarmforge", "\"ambientSounds\":false,\"robotLimit\":120,\"armyPoints\":150");
 
     private static final String TITAN_ALL = "\"all.health\":2.5,\"all.damage\":3,\"all.speed\":1.25,"

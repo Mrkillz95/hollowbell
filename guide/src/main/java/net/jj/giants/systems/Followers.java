@@ -47,11 +47,13 @@ public final class Followers {
     static final int MOST = 160;
 
     /** each giant's own kind of follower (another kind: zombies) */
-    static final Map<String, EntityType<? extends Mob>> TYPES = Map.of(
-            "pitchgut", EntityType.MAGMA_CUBE, "furrowmaw", EntityType.HUSK, "cerberus", EntityType.WITHER_SKELETON,
-            "hollowbell", EntityType.PHANTOM, "lanternwillow", EntityType.SLIME, "wreckback", EntityType.DROWNED,
-            "swarmforge", EntityType.VINDICATOR, "gloamwick", EntityType.VEX, "hearthstride", EntityType.CHICKEN,
-            "tickmoor", EntityType.ENDERMITE);
+    static final Map<String, EntityType<? extends Mob>> TYPES = Map.ofEntries(
+            Map.entry("pitchgut", EntityType.MAGMA_CUBE), Map.entry("furrowmaw", EntityType.HUSK),
+            Map.entry("cerberus", EntityType.WITHER_SKELETON), Map.entry("hollowbell", EntityType.PHANTOM),
+            Map.entry("lanternwillow", EntityType.SLIME), Map.entry("wreckback", EntityType.DROWNED),
+            Map.entry("swarmforge", EntityType.VINDICATOR), Map.entry("gloamwick", EntityType.VEX),
+            Map.entry("hearthstride", EntityType.CHICKEN), Map.entry("tickmoor", EntityType.ENDERMITE),
+            Map.entry("grinmask", EntityType.ILLUSIONER));
 
     public static EntityType<? extends Mob> typeOf(String kind) {
         return TYPES.getOrDefault(kind, EntityType.ZOMBIE);

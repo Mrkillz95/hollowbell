@@ -66,7 +66,7 @@ public final class AdminCatalog {
 
     /** every giant the Guide knows, as option ids (the kit's choices) */
     public static final List<String> KEYS = List.of("pitchgut", "furrowmaw", "cerberus", "hollowbell",
-            "lanternwillow", "wreckback", "swarmforge", "gloamwick", "hearthstride", "tickmoor");
+            "lanternwillow", "wreckback", "swarmforge", "gloamwick", "hearthstride", "tickmoor", "grinmask");
 
     /**
      * the giants earned by trust alone (the Hearthstride gives his book to whoever he trusts): never picked for My
@@ -74,9 +74,12 @@ public final class AdminCatalog {
      */
     public static final Set<String> EARNED = Set.of("hearthstride");
 
-    private static List<String> with(List<String> first) {
+    /** the giants with no finder (Grinmask is found by his land alone): never the kit's finder */
+    public static final Set<String> NO_FINDER = Set.of("grinmask");
+
+    private static List<String> withFinder(List<String> first) {
         List<String> l = new ArrayList<>(first);
-        l.addAll(KEYS);
+        for (String k : KEYS) if (!NO_FINDER.contains(k)) l.add(k);
         return List.copyOf(l);
     }
 
@@ -118,7 +121,7 @@ public final class AdminCatalog {
                     "Every player gets a Giants Guide the first time they join this world."),
             choice("all.kitFinders", List.of("none", "all", "one"), "Finders in the kit",
                     "New players get every installed giant's finder, one (Which finder), or none."),
-            choice("all.kitFinder", with(List.of("random")), "Which finder", "The finder \"one\" gives."),
+            choice("all.kitFinder", withFinder(List.of("random")), "Which finder", "The finder \"one\" gives."),
             choice("all.kitArmour", withGiven(List.of("none", "leather", "iron", "diamond")), "Armour in the kit",
                     "A full set put on new players (a giant's name: his armour set)."),
             choice("all.kitBook", withGiven(List.of("none")), "Book in the kit",

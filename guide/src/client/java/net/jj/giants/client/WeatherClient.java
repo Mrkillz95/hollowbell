@@ -155,6 +155,11 @@ public final class WeatherClient {
                         6 * s * rate, 0, -0.004);
                 many(level, r, c, ParticleTypes.END_ROD, 0.7 * s * rate, 0, 0);
             }
+            // (Grinmask's glamour: cherry petals drifting slowly down, and a few soft sparkles hanging in the haze)
+            case "glamour" -> {
+                many(level, r, c, ParticleTypes.CHERRY_LEAVES, 5 * s * rate, 0.05, -0.01);
+                many(level, r, c, ParticleTypes.END_ROD, 0.4 * s * rate, 0, 0);
+            }
             // (Hollowbell's storm: sparks of his own glow on the wind, the bell-teal sky)
             case "storm" -> many(level, r, c, ParticleTypes.ELECTRIC_SPARK, 5 * s * rate, 0.3, -0.05);
             // (the Wreckback's squall: sea spray blown in off the waves)
