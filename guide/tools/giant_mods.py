@@ -1,7 +1,7 @@
 # Copies each giant's newest released jar into run-mods/ without its own game tests, so the guide's
 # test and picture runs (gradle ... -Pgiants) have the real giants loaded.
 # usage: python3 tools/giant_mods.py [folder holding the repos, default /home/user] [repo=folder ...]
-# (repo=folder: that giant's jar from another folder, its release/ or else its build/libs/, e.g. an unreleased
+# (repo=folder: that giant's jar from another folder, its build/libs/ or else its release/, e.g. an unreleased
 #  branch's worktree: tickmoor=C:/Users/jeria/giants/tickmoor-wt-duel)
 import zipfile, json, glob, os, re, sys
 REPOS = {'pitchgut': 'pitchgut-', 'furrowmaw': 'furrowmaw-', 'cerberus': 'fire-ice-cerberus-',
@@ -20,8 +20,11 @@ os.makedirs(out, exist_ok=True)
 for f in glob.glob(os.path.join(out, '*.jar')): os.remove(f)
 for repo, pre in REPOS.items():
     if repo in OVER:
-        js = [p for d in ('release', os.path.join('build', 'libs')) for p in glob.glob(os.path.join(OVER[repo], d, pre + '*.jar'))
-              if ver(p) and not p.endswith(('-sources.jar', '-dev.jar'))]
+        # (its build/libs/ first: a worktree's release/ holds the last released jar, often the same version number)
+        for d in (os.path.join('build', 'libs'), 'release'):
+            js = [p for p in glob.glob(os.path.join(OVER[repo], d, pre + '*.jar'))
+                  if ver(p) and not p.endswith(('-sources.jar', '-dev.jar'))]
+            if js: break
     else:
         js = [p for p in glob.glob(os.path.join(root, FOLDER.get(repo, repo), 'release', pre + '*.jar')) if ver(p)]
     if not js: print(repo, 'none'); continue

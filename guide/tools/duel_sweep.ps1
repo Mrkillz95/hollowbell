@@ -18,9 +18,10 @@ $withslot = 'C:\Users\jeria\giants\slots\withslot.ps1'
 $csv = Join-Path $Guide "build\duels\$Out.csv"
 $codes = 'P', 'F', 'C', 'H', 'W', 'WB', 'S', 'G', 'T'
 # (one code alone: that giant against each of the others)
-$all = if ($Pairs -and $codes -contains $Pairs) { @($codes | Where-Object { $_ -ne $Pairs } | ForEach-Object { "$_-$Pairs" }) } elseif ($Pairs) { $Pairs -split ',' } else {
+# (@(): one pair alone stays a list, not a string to index into)
+$all = @(if ($Pairs -and $codes -contains $Pairs) { @($codes | Where-Object { $_ -ne $Pairs } | ForEach-Object { "$_-$Pairs" }) } elseif ($Pairs) { $Pairs -split ',' } else {
     for ($i = 0; $i -lt $codes.Count; $i++) { for ($j = $i + 1; $j -lt $codes.Count; $j++) { "$($codes[$i])-$($codes[$j])" } }
-}
+})
 
 if ($Parallel -gt 1) {
     $jobs = @()
@@ -82,12 +83,13 @@ for ($k = 0; $k -lt $all.Count; $k += $PerServer) {
         Start-Sleep -Seconds 20
         $now = Rows
         if ($now -ne $rows) { $rows = $now; $since = Get-Date; continue }
-        if (((Get-Date) - $since).TotalMinutes -lt $StallMinutes) { continue }
         # (this project copy's own server only: its launch config sits under its folder)
         $server = Get-CimInstance Win32_Process -Filter "Name='java.exe'" |
             Where-Object { $_.CommandLine -like "*$Guide\.gradle\loom-cache*" -and $_.CommandLine -match 'KnotServer' }
-        # (no server yet: still waiting for a Gradle slot or starting up, not hung)
+        # (no server yet: still waiting for a Gradle slot or starting up, not hung; the clock starts when it is up,
+        #  checked every poll: a server that came up late in a long slot wait was once stopped a minute into its first duel)
         if (-not $server) { $since = Get-Date; continue }
+        if (((Get-Date) - $since).TotalMinutes -lt $StallMinutes) { continue }
         $mc = Join-Path $Guide 'build\duels\logs\latest.log'
         $batch = (Select-String -Path $mc -Pattern "Running test batch '([^']+)'" | Select-Object -Last 1).Matches.Groups[1].Value
         Add-Content (Join-Path $Guide "build\duels\$Out-hung.txt") "$(Get-Date -Format o) $batch"
