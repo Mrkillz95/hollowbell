@@ -18,9 +18,10 @@ $withslot = 'C:\Users\jeria\giants\slots\withslot.ps1'
 $csv = Join-Path $Guide "build\duels\$Out.csv"
 $codes = 'P', 'F', 'C', 'H', 'W', 'WB', 'S', 'G', 'T'
 # (one code alone: that giant against each of the others)
-$all = if ($Pairs -and $codes -contains $Pairs) { @($codes | Where-Object { $_ -ne $Pairs } | ForEach-Object { "$_-$Pairs" }) } elseif ($Pairs) { $Pairs -split ',' } else {
+# (@(): one pair alone stays a list, not a string to index into)
+$all = @(if ($Pairs -and $codes -contains $Pairs) { @($codes | Where-Object { $_ -ne $Pairs } | ForEach-Object { "$_-$Pairs" }) } elseif ($Pairs) { $Pairs -split ',' } else {
     for ($i = 0; $i -lt $codes.Count; $i++) { for ($j = $i + 1; $j -lt $codes.Count; $j++) { "$($codes[$i])-$($codes[$j])" } }
-}
+})
 
 if ($Parallel -gt 1) {
     $jobs = @()
